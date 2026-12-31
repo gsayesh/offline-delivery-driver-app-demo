@@ -1,0 +1,363 @@
+/* The text below the app. */
+main {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 26px 20px 0;
+}
+section {
+  scroll-margin-top: 20px;
+}
+main > section {
+  padding: 40px 0 8px;
+}
+h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+main h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+.lead {
+  max-width: 760px;
+  margin: 8px 0 22px;
+  font-size: 19px;
+  color: var(--soft);
+}
+.plate {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding-top: 2px;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+}
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1fr;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.flow-part {
+  padding: 22px 24px 24px;
+}
+.flow-part + .flow-part {
+  border-left: 1px solid var(--line);
+}
+.flow-part > p {
+  position: relative;
+  padding-left: 44px;
+  margin-top: 16px;
+  line-height: 1.45;
+}
+.flow-part > p .plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.tiles {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  height: 148px;
+  margin-top: 12px;
+}
+.tiles li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 3px 14px 0;
+  border-radius: 8px;
+  background: var(--waiting);
+  color: var(--on-waiting);
+  font-weight: 600;
+}
+.tiles b {
+  font-weight: 800;
+}
+.tiles.booked li {
+  background: var(--done-tint);
+  color: var(--done);
+}
+.tiles.booked .known {
+  background: none;
+  border: 2px dashed var(--edge);
+  color: var(--soft);
+}
+.lanes {
+  display: grid;
+  align-content: center;
+  height: 148px;
+  margin: 12px -24px 0;
+}
+.lane {
+  position: relative;
+  height: 58px;
+  border-block: 2px solid var(--edge);
+  background: repeating-linear-gradient(90deg, var(--line) 0 14px, transparent 14px 26px) 0 50% / 100% 3px no-repeat;
+}
+.lane + .lane {
+  margin-top: -2px;
+}
+.lane em {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  padding: 3px 8px 0 14px;
+  background: var(--card);
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.3;
+  color: var(--soft);
+}
+.lane.back em {
+  left: auto;
+  right: 0;
+  padding: 3px 14px 0 8px;
+}
+.box {
+  position: absolute;
+  top: 9px;
+  left: 30%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 36px;
+  padding-top: 3px;
+  border-radius: 8px;
+  background: var(--waiting);
+  color: var(--on-waiting);
+  font-style: normal;
+  font-weight: 800;
+}
+.box::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 13px;
+  border: 6px solid transparent;
+  border-left: 9px solid var(--edge);
+}
+.box + .box {
+  left: 66%;
+}
+.back .box {
+  left: 14%;
+}
+.back .box + .box {
+  left: 50%;
+}
+.back .box {
+  border-radius: 18px;
+  background: var(--done);
+  color: #fff;
+}
+.back .box::after {
+  left: auto;
+  right: calc(100% + 6px);
+  border-left: 6px solid transparent;
+  border-right: 9px solid var(--edge);
+}
+.back .gone {
+  background: var(--card);
+  color: var(--alert);
+  border: 2px dashed var(--alert);
+  text-decoration: line-through;
+}
+.rule {
+  margin-top: 20px;
+  padding: 22px 28px 20px;
+  border-radius: 16px;
+  background: var(--blue);
+  color: #fff;
+}
+.rule-words {
+  margin: 6px 0 8px;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.rule p:last-child {
+  max-width: 800px;
+  color: #dbe8f7;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.numbers div {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.numbers dt {
+  order: 2;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.numbers dd {
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.rough {
+  width: 100%;
+  margin: 24px 0 18px;
+  border-collapse: collapse;
+}
+.rough caption {
+  padding-bottom: 6px;
+  text-align: left;
+  font-size: 20px;
+  font-weight: 800;
+}
+.rough th,
+.rough td {
+  padding: 9px 0 6px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-weight: 500;
+}
+.rough td {
+  padding-left: 16px;
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+details {
+  margin-top: 16px;
+}
+summary {
+  min-height: 40px;
+  font-weight: 700;
+  color: var(--blue);
+  cursor: pointer;
+}
+details li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0 4px;
+  border-top: 1px solid var(--line);
+}
+details li span {
+  flex: none;
+  color: var(--soft);
+}
+details ol {
+  margin-top: 12px;
+}
+.needs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 40px;
+  margin-top: 18px;
+}
+.needs li {
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+.needs b {
+  display: block;
+  font-size: 19px;
+}
+/* The way to a real version, drawn like a round: numbered stops along a road, then what can wait. */
+.way {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px 56px;
+}
+.way b {
+  display: block;
+  font-size: 19px;
+}
+.way ol {
+  counter-reset: stop;
+}
+.way ol li {
+  position: relative;
+  padding: 16px 0 4px 50px;
+}
+.way ol li::before {
+  counter-increment: stop;
+  content: counter(stop);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding-top: 2px;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+}
+.way ol li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 46px;
+  bottom: -14px;
+  width: 4px;
+  background: var(--line);
+}
+.way ul li {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px solid var(--line);
+}
+footer {
+  width: 100%;
+  max-width: 1120px;
+  margin: 34px auto 0;
+  padding: 18px 20px 40px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 16px;
+}
+@media (max-width: 899px) {
+  .flow,
+  .needs,
+  .way {
+    grid-template-columns: 1fr;
+  }
+  .flow-part + .flow-part {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .numbers {
+    grid-template-columns: 1fr 1fr;
+  }
+  h2 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 560px) {
+  .numbers {
+    grid-template-columns: 1fr;
+  }
+  .rule-words {
+    font-size: 23px;
+  }
+}

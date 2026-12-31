@@ -1,0 +1,147 @@
+@font-face {
+  font-family: Overpass;
+  src: url("./fonts/overpass.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --page: #edf1f6;
+  --card: #ffffff;
+  --ink: #0c1a2b;
+  --soft: #44546a;
+  --line: #cfd8e3;
+  --edge: #7b8ba0;
+  --blue: #0e4c92;
+  --blue-deep: #0a3769;
+  --tint: #e2ecf8;
+  /* One meaning on the whole page: only on the phone, not in the office yet. */
+  --waiting: #faca30;
+  --on-waiting: #201700;
+  --done: #14704a;
+  --done-tint: #dcf0e5;
+  --alert: #b02e17;
+  --alert-tint: #fbe5df;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    500 17px/1.5 Overpass,
+    system-ui,
+    sans-serif;
+  font-synthesis: none;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+b,
+strong {
+  font-weight: 700;
+}
+a {
+  color: var(--blue);
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.sign :focus-visible {
+  outline-color: #fff;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.starting {
+  padding: 24px;
+  text-align: center;
+  color: var(--soft);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 16px 4px;
+  border: 2px solid var(--blue);
+  border-radius: 9px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.button:hover {
+  background: var(--blue-deep);
+}
+.button.quiet {
+  background: var(--card);
+  color: var(--blue);
+  border-color: var(--edge);
+}
+.button.quiet:hover {
+  background: var(--tint);
+}
+.button.small {
+  min-height: 32px;
+  padding: 3px 10px 1px;
+  font-size: 15px;
+}
+.button:disabled {
+  color: var(--soft);
+  border-color: var(--line);
+  background: transparent;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+}

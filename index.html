@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Driver app that works without signal: deliveries, van sales and cash-up</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="A delivery and van sales app for drivers, built in React Native. It keeps working with no signal, and nothing is lost or counted twice when the signal returns. Try it with the office screen beside it."
+    />
+    <meta name="theme-color" content="#0e4c92" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./fonts/overpass.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./stage.css" />
+    <link rel="stylesheet" href="./air.css" />
+    <link rel="stylesheet" href="./office.css" />
+    <link rel="stylesheet" href="./office-parts.css" />
+    <link rel="stylesheet" href="./text.css" />
+    <noscript>
+      <style>
+        #tour,
+        .opening {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <header class="sign">
+      <div class="sign-top">
+        <div class="sign-words">
+          <h1>The driver app that works without signal</h1>
+          <p>
+            Deliveries, van sales and cash-up<span class="made">, built in React Native</span>. Nothing is lost or counted twice when the
+            signal returns.
+          </p>
+          <p id="caption" role="status"></p>
+        </div>
+        <div id="play"></div>
+      </div>
+      <div id="tour"></div>
+    </header>
+    <div id="root">
+      <div class="stage opening">
+        <div class="phone">
+          <div class="phone-screen">
+            <p class="starting"><b>The driver app that works without signal</b>Opening the app…</p>
+          </div>
+        </div>
+        <div class="air"></div>
+        <div class="office"></div>
+      </div>
+    </div>
+    <noscript>
+      <p class="starting">The app on this page needs JavaScript. The text below works without it.</p>
+    </noscript>
+
+    <main id="about">
+      <section>
+        <h2>How it keeps working</h2>
+        <p class="lead">
+          Every touch is written down first and shown second, and the app says “saved” only once the device has confirmed it. The signal
+          only decides when the office hears of it. Your own flight mode works too: this page stays on your device, and the switch follows.
+        </p>
+        <div class="flow">
+          <div class="flow-part">
+            <h3>On the phone</h3>
+            <ul class="tiles waiting" aria-hidden="true">
+              <li><b>12</b> Delivery</li>
+              <li><b>13</b> Payment</li>
+              <li><b>14</b> Signature</li>
+            </ul>
+            <p>
+              <span class="plate">1</span><b>Saved first.</b> A finished stop is three records, saved in one go. There is never half a stop.
+            </p>
+            <p>
+              <span class="plate">2</span><b>Numbered.</b> Each record gets the next number of this phone. Numbers never change and nothing
+              is deleted.
+            </p>
+          </div>
+          <div class="flow-part">
+            <h3>On the way</h3>
+            <div class="lanes" aria-hidden="true">
+              <span class="lane"><em>Records</em><i class="box">12</i><i class="box">13</i></span>
+              <span class="lane back"><em>Answers</em><i class="box ok">12</i><i class="box gone">13</i></span>
+            </div>
+            <p>
+              <span class="plate">3</span><b>Sent until answered.</b> No answer? The phone waits a little longer each time and sends the
+              same numbers again. It cannot know whether the message or the answer got lost, and it does not have to.
+            </p>
+          </div>
+          <div class="flow-part">
+            <h3>In the office</h3>
+            <ul class="tiles booked" aria-hidden="true">
+              <li><b>12</b> Booked</li>
+              <li><b>13</b> Booked</li>
+              <li class="known"><b>13</b> Known, not booked again</li>
+            </ul>
+            <p>
+              <span class="plate">4</span><b>Booked once.</b> Only the next number is booked. A number the office knows changes nothing. One
+              that comes too early has to wait.
+            </p>
+            <p>
+              <span class="plate">5</span><b>Ticked off.</b> The answer says “booked up to 13”. Only now does the phone count them as
+              arrived.
+            </p>
+          </div>
+        </div>
+        <div class="rule">
+          <h3>When the office changes the same stop meanwhile</h3>
+          <p class="rule-words">Delivered stays delivered. Not delivered follows the office.</p>
+          <p>
+            Both sides use this one rule, so they always end up with the same answer, and both are told what happened. The order never
+            depends on clocks. When a phone’s clock is wrong, the office corrects the times it shows; the driver’s own report still counts
+            late stops by the phone’s clock.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>What was tested</h2>
+        <p class="lead">All numbers in this section come from the test runs of this very build, made on 1 January 2027.</p>
+        <dl class="numbers">
+          <div>
+            <dd>6,000</dd>
+            <dt>invented working days, with lost signals, restarts and changes from the office at random moments</dt>
+          </div>
+          <div>
+            <dd>421,322</dd>
+            <dt>records written in the vans. After the last contact the office had each of them exactly once</dt>
+          </div>
+          <div>
+            <dd>£33.2 million</dd>
+            <dt>in invented sales. Phone, office and a separate reckoning agreed to the penny on every day</dt>
+          </div>
+          <div>
+            <dd>17 of 17</dd>
+            <dt>faults that were built into the engine on purpose were noticed by the same test</dt>
+          </div>
+        </dl>
+        <table class="rough">
+          <caption>
+            What the 6,000 days had to survive
+          </caption>
+          <tbody>
+            <tr>
+              <th scope="row">Signal gone, then back</th>
+              <td>80,533</td>
+            </tr>
+            <tr>
+              <th scope="row">Messages lost on the way to the office</th>
+              <td>169,938</td>
+            </tr>
+            <tr>
+              <th scope="row">Answers lost on the way back</th>
+              <td>150,462</td>
+            </tr>
+            <tr>
+              <th scope="row">Times a record arrived that the office already had</th>
+              <td>210,850</td>
+            </tr>
+            <tr>
+              <th scope="row">App restarted, some in the middle of saving</th>
+              <td>28,677</td>
+            </tr>
+            <tr>
+              <th scope="row">Office and driver changed the same stop before either knew of the other</th>
+              <td>1,594</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          On top of that: 98 unit tests for prices, VAT, change, stock, part deliveries, returns, the day report, saving and the
+          sync; and a browser that works through the whole day at 390 and 1440 pixels, 884 checks, with the signal off in
+          between and the page reloaded in the middle of the load list, of a stop and of the count in the evening. The browser was
+          also killed right after “Saved on this phone”, three times, and the stop was there again each time.
+        </p>
+        <details>
+          <summary>The 17 planted faults</summary>
+          <p>Each one was built into a copy of the engine. The random days then ran until one of them did not add up.</p>
+          <ol><li>The office books a repeated message again<span>day 1</span></li><li>The outbox is cleared when a message is sent, not when it is answered<span>day 1</span></li><li>Record numbers start again when the outbox is empty<span>day 1</span></li><li>Receipt numbers are counted from the outbox<span>day 1</span></li><li>The driver's notes are left out of the delivery<span>day 1</span></li><li>The photo of the drop-off is not written down<span>day 1</span></li><li>The newest record is sent first<span>day 1</span></li><li>An office change opens a delivered stop again<span>day 2</span></li><li>The office does not notice that it had changed the same stop<span>day 2</span></li><li>The other van is not called back from a stop that is done<span>day 81</span></li><li>A second delivery of the same stop is thrown away<span>day 8</span></li><li>Tax is rounded on every line instead of once per receipt<span>day 1</span></li><li>Half pennies are cut off instead of rounded<span>day 1</span></li><li>Broken goods stay on the shelf as good ones<span>day 1</span></li><li>Cash is added up from what was handed over, not from what was due<span>day 1</span></li><li>A stop that worked at the second try still counts as missed<span>day 1</span></li><li>The phone's clock is taken as it is<span>day 1</span></li></ol>
+        </details>
+      </section>
+
+      <section>
+        <h2>The way to your drivers’ phones</h2>
+        <p class="lead">
+          This page runs the app’s own code as a web build. These are the steps from here to a round with real customers.
+        </p>
+        <div class="way">
+          <div>
+            <h3>First version</h3>
+            <ol>
+              <li>
+                <b>A test build on your drivers’ phones</b> The same screens on a few real phones: in the sun, with gloves, where there is no
+                signal. An Android test build installs without a store; for iPhones it takes your company’s Apple developer account.
+              </li>
+              <li>
+                <b>Storage, camera and GPS on the phone</b> Today’s phone build forgets the day when it is closed. A database file
+                (expo-sqlite) is the next step. Camera and GPS follow and have to be tried on the road.
+              </li>
+              <li><b>A server with sign-in</b> The same booking rules, on a database, with a login for each driver.</li>
+              <li>
+                <b>Your order system</b> The office side here is a small stand-in. The real one takes orders and customers from what you use
+                and gives back deliveries and payments.
+              </li>
+              <li>
+                <b>A word on privacy</b> Signatures and van positions are personal data. Who sees them, and when they are deleted, has to be
+                settled first.
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h3>Can follow</h3>
+            <ul>
+              <li>
+                <b>Real maps</b> Streets, driving times and turn-by-turn directions come from a maps service, billed to your account.
+              </li>
+              <li><b>Push messages</b> So that a stop added in the office rings on the phone at once.</li>
+              <li><b>A card reader</b> The reader’s own app or kit takes the card. This app only writes down that it was approved.</li>
+              <li><b>The app stores</b> With an Apple and a Google developer account in your company’s name.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>What this demo does not do</h2>
+        <ul class="needs">
+          <li>
+            <b>It has not run on a phone’s own system</b> The app is written in React Native with Expo and TypeScript. This page runs its
+            web build. The Android and iOS code bundles were built from the same source (2.0 MB each), but no store app was made and
+            none was started on a phone.
+          </li>
+          <li>
+            <b>Phone, office and signal all live in this page</b> Nothing is sent anywhere, and the day stays in this browser’s storage.
+          </li>
+          <li>
+            <b>The van is simulated</b> Streets, shops, people, goods and prices are invented, and the clock runs faster while the van is
+            driving.
+          </li>
+          <li>
+            <b>One answer is lost on purpose</b> It happens each time you switch the signal back on with something waiting, to show what
+            follows.
+          </li>
+          <li><b>Photos are drawings</b> The camera is not used, and the card reader is only a button.</li>
+          <li>
+            <b>The office can do two things</b> It moves stops and adds stops. Prices, customers and invoices stay in your own system.
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Dunnock &amp; Daw, the town of Pellerby and everyone in it are invented.
+        <a href="./licences.txt">Licences of the open-source parts</a>
+      </p>
+    </footer>
+  <script src="./app-2bed45ea44b4b494c40350a5adb37f18.js" defer></script>
+</body>
+</html>

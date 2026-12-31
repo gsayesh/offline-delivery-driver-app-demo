@@ -1,0 +1,394 @@
+/* The office screen: quiet and dense. It lays itself out by its own width, not by the width of the window. */
+.office {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 16px;
+  line-height: 1.3;
+}
+.office small {
+  font-size: 15px;
+  color: var(--soft);
+}
+.office-head {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 14px 8px;
+}
+.office-head > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.office-head h2 {
+  font-size: 22px;
+}
+.office-head p {
+  font-size: 15px;
+  color: var(--soft);
+}
+.office-vans {
+  display: flex;
+  border: 2px solid var(--edge);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.office-vans button {
+  min-height: 36px;
+  padding: 3px 12px 1px;
+  border: 0;
+  background: none;
+}
+.office-vans button:focus-visible {
+  outline-offset: -4px;
+}
+.office-vans [aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--blue-deep);
+  box-shadow: inset 0 -3px 0 var(--blue);
+}
+.office-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 4px;
+  font-weight: 700;
+}
+.office-contact svg {
+  flex: none;
+  margin-top: -3px;
+}
+.office-contact.live {
+  background: var(--done-tint);
+  color: var(--done);
+}
+.office-contact.silent {
+  background: #e3e9f0;
+  color: var(--soft);
+}
+.office-notes li {
+  display: flex;
+  gap: 8px;
+  padding: 6px 14px 4px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+}
+.office-notes svg {
+  flex: none;
+  margin-top: -1px;
+}
+.office-notes .alert svg {
+  color: var(--alert);
+}
+.office-totals {
+  display: grid;
+  grid-template-columns: 0.95fr 0.7fr 0.55fr 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.office-totals div {
+  padding: 8px 14px 5px;
+  border-left: 1px solid var(--line);
+}
+.office-totals div:first-child {
+  border-left: 0;
+}
+.office-totals dt {
+  font-size: 15px;
+  color: var(--soft);
+}
+.office-totals dd {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.office-totals .alert dd {
+  color: var(--alert);
+}
+.office-news {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px 8px;
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.35;
+  animation: queued 0.3s ease-out;
+}
+.office-news p {
+  flex: 1;
+}
+.office-rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.row {
+  display: grid;
+  grid-template-columns: 30px minmax(150px, 1.55fr) 98px minmax(124px, 1fr) 84px 114px;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 42px;
+  padding: 1px 14px;
+}
+.row-names {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  min-height: 28px;
+  padding-top: 5px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 15px;
+}
+.stop {
+  border-bottom: 1px solid var(--line);
+}
+.stop.fresh {
+  animation: arrived 3.2s ease-out;
+}
+@keyframes arrived {
+  0%,
+  45% {
+    background: var(--done-tint);
+  }
+}
+.stop.moved {
+  animation: moved 2.8s ease-out;
+}
+@keyframes moved {
+  0%,
+  70% {
+    background: var(--tint);
+    box-shadow: inset 5px 0 0 var(--blue);
+  }
+}
+.stop .plate {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--edge);
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+}
+.stop.delivered .plate {
+  padding: 0;
+  border-color: var(--done-tint);
+  background: var(--done-tint);
+  color: var(--done);
+}
+.stop.failed .plate {
+  border-color: var(--alert-tint);
+  background: var(--alert-tint);
+  color: var(--alert);
+}
+.row b {
+  display: block;
+  line-height: 1.2;
+}
+.row small {
+  display: block;
+  line-height: 1.15;
+}
+.row-name {
+  min-width: 0;
+  min-height: 40px;
+  padding: 2px 0 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.row-name:hover b {
+  text-decoration: underline;
+}
+.row-name .link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.row-time {
+  font-variant-numeric: tabular-nums;
+}
+.delivered .row-state b {
+  color: var(--done);
+}
+.row-state.alert b,
+.failed .row-state b {
+  color: var(--alert);
+}
+.delivered .row-state.alert b {
+  color: var(--done);
+}
+.delivered .row-state.alert small {
+  color: var(--alert);
+  font-weight: 600;
+}
+.row-paid {
+  font-variant-numeric: tabular-nums;
+}
+.row-proof {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.thumb {
+  display: block;
+  width: 44px;
+  border-radius: 4px;
+  overflow: hidden;
+  line-height: 0;
+}
+.thumb.ink {
+  width: 62px;
+}
+.fresh .ink path {
+  stroke-dasharray: 1600;
+  animation: sign 1.8s 0.3s ease-in-out both;
+}
+@keyframes sign {
+  from {
+    stroke-dashoffset: 1600;
+  }
+}
+/* A stop has either its proof or a button, so they share the last column. */
+.row-proof,
+.row-act {
+  grid-area: 1 / 6;
+}
+.row-act {
+  justify-self: end;
+}
+
+/* Beside the phone on a small laptop: still a table, without the streets. */
+@container (min-width: 608px) and (max-width: 724px) {
+  .office-head,
+  .office-contact,
+  .office-notes li,
+  .office-totals div,
+  .row {
+    padding-inline: 10px;
+  }
+  .office-head p span {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 28px minmax(130px, 1.3fr) 90px minmax(112px, 1fr) 78px 106px;
+    column-gap: 8px;
+    font-size: 15px;
+  }
+  .row-time,
+  .row-state,
+  .row-paid {
+    white-space: nowrap;
+  }
+  .row-name .street {
+    display: none;
+  }
+}
+
+/* Narrow: beside the phone on a tablet, and on a phone. */
+@container (max-width: 607px) {
+  .office-head {
+    flex-wrap: wrap;
+  }
+  .office-head > div:first-child {
+    flex-basis: 100%;
+  }
+  .office-vans {
+    flex: 1 0 auto; /* the button beside it goes to the next line before a name is cut */
+  }
+  .office-vans button {
+    flex: 1;
+    min-height: 44px;
+    padding-inline: 6px;
+    white-space: nowrap;
+  }
+  .office-head .button {
+    min-height: 48px;
+    padding-inline: 12px;
+    flex-grow: 1;
+  }
+  .office-totals {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .office-totals div {
+    padding: 6px 10px 3px;
+  }
+  .office-totals div:nth-child(4) {
+    border-left: 0;
+  }
+  .row-names {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    column-gap: 10px;
+    padding: 7px 12px 6px;
+  }
+  .row > * {
+    grid-column: 2;
+  }
+  .row .plate {
+    grid-area: 1 / 1;
+  }
+  .row-paid {
+    grid-area: 1 / 3;
+    text-align: right;
+  }
+  .row-proof {
+    grid-area: 2 / 3 / span 2;
+    justify-content: end;
+  }
+  .row-act {
+    grid-area: 1 / 3 / span 3;
+  }
+  .row-act .button {
+    min-height: 48px;
+    padding-inline: 14px;
+  }
+  .row-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+    min-height: 0;
+  }
+  .row-name .street {
+    display: none;
+  }
+  .row-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .row {
+    position: relative;
+  }
+  .row-act {
+    z-index: 1;
+  }
+  .row-state b,
+  .row-state small {
+    display: inline-block;
+    margin-right: 6px;
+  }
+}
+@media (max-width: 899px) {
+  .office {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+  .office-rows {
+    overflow: visible;
+  }
+}
